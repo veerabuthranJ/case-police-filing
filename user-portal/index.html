@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal - Case Filing System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-form">
+                <div class="logo-section">
+                    <img src="../assets/images/logo.svg" alt="Case Filing System Logo" class="logo">
+                    <h1 class="system-title">E-Case Portal</h1>
+                </div>
+                <h2>User Authentication</h2>
+                <form id="loginForm">
+                    <input type="text" id="userName" placeholder="Enter your name" required>
+                    <input type="tel" id="phoneNumber" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+                    <button type="submit" id="sendOtpBtn">Send OTP</button>
+                </form>
+                
+                <form id="otpForm" class="hidden">
+                    <h3>Enter OTP</h3>
+                    <p>OTP sent to <span id="otpPhoneDisplay"></span></p>
+                    <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" pattern="[0-9]{6}" maxlength="6" required>
+                    <button type="submit" id="verifyOtpBtn">Verify OTP</button>
+                    <button type="button" id="resendOtpBtn" onclick="resendOTP()">Resend OTP</button>
+                </form>
+                
+                <div id="recaptcha-container"></div>
+                
+                <div id="locationStatus"></div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="image-section">
+                <img src="../assets/images/auth-image.svg" alt="Case Filing System" class="auth-image">
+            </div>
+        </div>
+    </div>
+    <script src="../assets/js/firebase-auth.js"></script>
+    <script src="../assets/js/user-auth.js"></script>
+</body>
+</html>

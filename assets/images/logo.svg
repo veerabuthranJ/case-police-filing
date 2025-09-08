@@ -1,0 +1,7 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="40" cy="40" r="40" fill="#667eea"/>
+  <circle cx="40" cy="40" r="32" fill="#764ba2"/>
+  <path d="M25 35 L35 45 L55 25" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="40" cy="55" r="8" fill="white"/>
+  <text x="40" y="59" text-anchor="middle" fill="#667eea" font-family="Arial, sans-serif" font-size="8" font-weight="bold">CF</text>
+</svg>

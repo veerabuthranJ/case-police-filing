@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Case Filing System</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome, <span id="userNameDisplay"></span></h1>
+            <button onclick="logout()">Logout</button>
+        </header>
+        
+        <div class="dashboard-options">
+            <div class="option-card emergency" onclick="triggerEmergency()">
+                <h3>🚨 Emergency System</h3>
+                <p>Send immediate help request</p>
+            </div>
+            
+            <div class="option-card case-register" onclick="showCaseForm()">
+                <h3>📝 Case Register Form</h3>
+                <p>File a new case</p>
+            </div>
+        </div>
+
+        <div id="emergencyStatus" class="hidden">
+            <h3>Emergency Request Sent</h3>
+            <div id="officerTracking" class="hidden">
+                <h4>Assigned Officer: <span id="officerName"></span></h4>
+                <div id="map"></div>
+            </div>
+        </div>
+
+        <div id="caseForm" class="hidden">
+            <h3>Register New Case</h3>
+            <form id="newCaseForm">
+                <input type="text" id="caseName" placeholder="Your Name" required>
+                <textarea id="caseAddress" placeholder="Detailed Address" required></textarea>
+                
+                <div class="location-fields">
+                    <select id="caseState" required onchange="loadDistricts()">
+                        <option value="">Select State</option>
+                    </select>
+                    
+                    <select id="caseDistrict" required onchange="loadAreas()" disabled>
+                        <option value="">Select District</option>
+                    </select>
+                    
+                    <select id="caseArea" required disabled>
+                        <option value="">Select Area</option>
+                    </select>
+                    
+                    <input type="text" id="casePincode" placeholder="Pincode" pattern="[0-9]{6}" required>
+                </div>
+                
+                <div class="file-upload-section">
+                    <label for="livePhoto">📸 Live Photo of Person:</label>
+                    <input type="file" id="livePhoto" accept="image/*" capture="user" required>
+                    
+                    <label for="incidentPhoto">🚨 Incident Photo:</label>
+                    <input type="file" id="incidentPhoto" accept="image/*" required>
+                    
+                    <label for="idProof">🆔 PAN Card or Voter ID:</label>
+                    <input type="file" id="idProof" accept="image/*,.pdf" required>
+                </div>
+                
+                <label>ID Type:</label>
+                <select id="idType" required>
+                    <option value="">Select ID Type</option>
+                    <option value="pan">PAN Card</option>
+                    <option value="voter">Voter ID</option>
+                </select>
+                <button type="submit">Submit Case</button>
+            </form>
+        </div>
+
+        <div id="caseStatus" class="case-status-section">
+            <div class="section-header">
+                <h3>📋 Your Cases</h3>
+                <button onclick="refreshCases()" class="refresh-btn">🔄 Refresh</button>
+            </div>
+            <div class="status-filters">
+                <button class="filter-btn active" onclick="filterCases('all')">All</button>
+                <button class="filter-btn" onclick="filterCases('pending')">Pending</button>
+                <button class="filter-btn" onclick="filterCases('investigation')">Investigation</button>
+                <button class="filter-btn" onclick="filterCases('solved')">Solved</button>
+                <button class="filter-btn" onclick="filterCases('closed')">Closed</button>
+            </div>
+            <div id="casesList" class="cases-grid"></div>
+        </div>
+    </div>
+    <script src="../assets/js/location-data.js"></script>
+    <script src="../assets/js/user-dashboard.js"></script>
+</body>
+</html>
